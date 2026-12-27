@@ -1,19 +1,29 @@
 {
   "name": "@aau8/prettier-config",
-  "description": "Конфигурационный файл prettier для личных проектов",
-  "version": "0.1.2",
+  "description": "Общие настройки Prettier и Oxfmt для личных проектов",
+  "version": "0.2.0",
   "main": "./.prettierrc.json",
+  "exports": {
+    ".": "./.prettierrc.json",
+    "./oxfmt": "./oxfmt.json",
+    "./*": "./*"
+  },
   "keywords": [
     "prettier",
     "config",
     "prettier config",
+    "oxfmt",
     "format"
   ],
   "scripts": {
+    "build": "node scripts/build-oxfmt.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "prepack": "node scripts/build-oxfmt.cjs",
     "format": "prettier ./test.js --write"
   },
   "files": [
-    ".prettierrc.json"
+    ".prettierrc.json",
+    "oxfmt.json"
   ],
   "author": "Artyom Ugryumov (https://github.com/aau8)",
   "homepage": "https://github.com/aau8/prettier-config",
@@ -21,5 +31,5 @@
   "devDependencies": {
     "prettier": "^3.3.3"
   },
-  "prettier": "./prettier-config.json"
+  "prettier": "./.prettierrc.json"
 }
